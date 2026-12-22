@@ -143,20 +143,19 @@ body.in-case > *:not(#case-view){display:none}
 .decision b{color:var(--green);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px;display:block;margin-bottom:6px}
 
 /* ---------- Other works ---------- */
-.other{display:block;margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.other{display:block;margin:26px auto 0;max-width:1020px;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
 .other:hover{transform:translateY(-4px);border-color:rgba(227,255,82,.45);box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .other-grid{display:block}
-.other-media{width:100%;overflow:hidden;background:#fff;border-bottom:1px solid var(--line)}
-.other-media img{width:100%;height:auto;display:block}
-.other-body{padding:30px 30px 34px}
-.other-lead{font-size:14.5px;color:#cfcec8;margin-top:10px;max-width:92ch}
-.minis{margin-top:26px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.mini{display:flex;flex-direction:column;gap:14px;padding:16px 0 0;border-top:1px solid var(--line)}
-.mini img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:10px;background:var(--soft);display:block}
-.mini h3{font-family:Georgia,serif;font-size:18px;font-weight:600}
-@media(max-width:860px){.minis{grid-template-columns:1fr;gap:18px}.mini{display:grid;grid-template-columns:110px 1fr;gap:16px}}
-.mini .m-tags{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:2px 0 6px}
-.mini p{font-size:13.5px;color:#c6c5bf}
+.other-media{padding:16px 16px 0;background:transparent}
+.other-media img{width:100%;height:auto;display:block;border-radius:12px}
+.other-body{padding:16px 22px 22px}
+.other-lead{font-size:13.5px;line-height:1.65;color:#cfcec8;margin-top:8px;text-align:justify;text-justify:inter-ideograph}
+.minis{margin-top:18px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.mini{display:flex;flex-direction:column;padding:14px 0 0;border-top:1px solid var(--line)}
+.mini h3{font-family:Georgia,serif;font-size:16.5px;font-weight:600}
+@media(max-width:860px){.other{max-width:none}.other-media{padding:12px 12px 0}.other-body{padding:14px 16px 18px}.minis{grid-template-columns:1fr;gap:14px}}
+.mini .m-tags{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:3px 0 6px}
+.mini p{font-size:12.5px;line-height:1.62;color:#c6c5bf;text-align:justify;text-justify:inter-ideograph}
 .mini .m-date{font-size:12px;color:var(--muted);margin-left:8px}
 
 /* ---------- Other works detail ---------- */
@@ -413,7 +412,6 @@ html[lang="zh-CN"] .lang button{letter-spacing:.04em}
         <p class="other-lead" data-zh="一个学习产品、一部三分钟的 AIGC 微短剧、一个 AI SaaS 平台——三个较短的参与项目，以精选视觉呈现，而非完整案例。它们共享同一个问题：一个产品如何向正在使用它的人解释自己。">A learning product, a three-minute AIGC micro-drama and an AI SaaS platform — three shorter engagements shown as selected visuals rather than full case studies. What they share is one question: how a product explains itself to the person using it.</p>
         <div class="minis">
           <div class="mini">
-            <img src="assets/otherwork/mentra-ui.webp" alt="Mentra learning product" loading="lazy">
             <div>
               <h3>Mentra <span class="m-date">2025.08 – 10</span></h3>
               <div class="m-tags" data-zh="产品策略 · UX 设计">Product Strategy · UX Design</div>
@@ -421,7 +419,6 @@ html[lang="zh-CN"] .lang button{letter-spacing:.04em}
             </div>
           </div>
           <div class="mini">
-            <img src="assets/otherwork/stitch-street.jpg" alt="Stitching the Future AIGC micro-drama" loading="lazy">
             <div>
               <h3 data-zh="绣忆未来 · Stitching the Future <span class='m-date'>2026</span>">Stitching the Future <span class="m-date">2026</span></h3>
               <div class="m-tags" data-zh="AIGC 微短剧">AIGC Micro-Drama</div>
@@ -429,7 +426,6 @@ html[lang="zh-CN"] .lang button{letter-spacing:.04em}
             </div>
           </div>
           <div class="mini">
-            <img src="assets/otherwork/finco-hero.jpg" alt="Finco AI SaaS platform" loading="lazy">
             <div>
               <h3>Finco <span class="m-date">2026.07 – 10</span></h3>
               <div class="m-tags" data-zh="产品设计 · 商业化">Product Design · Commercialization</div>
