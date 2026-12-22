@@ -632,7 +632,7 @@ const cases={
     methods:"Data translation · Tangible interaction · Physical prototyping · On-site testing",
     tools:"Arduino · React · NFC",
     overview:"An interactive installation exploring diet and aging through physical cards, adjustable inputs and visual changes across body systems. A printed receipt gives the experience a tangible ending.",
-    video:"assets/dietary-demo.mp4", videoCap:"In action · Dietary Traces installation",
+    video:"assets/dietary-demo.mp4", videoPoster:"assets/dietary-cover.jpg", videoCap:"In action · Dietary Traces installation",
     sections:[
       {n:"01",title:"A distant consequence",text:"The effects of everyday eating habits unfold over time, making them difficult to perceive in the moment. The research considers how health information can become a more accessible, embodied learning experience.",imgs:[25,26]},
       {n:"02",title:"Turning information into interaction",text:"Food cards and a quantity dial make input physical. Users explore changes across brain, cardiovascular, musculoskeletal and liver-related views; selecting, adjusting, observing and reflecting form one interaction loop.",imgs:[27,28]},
@@ -694,8 +694,8 @@ function renderCase(slug,keepScroll){
         <div><b>${pick('Tools','工具')}</b><span>${esc(pickf('tools'))}</span></div>
       </div>
       <p class="case-overview">${esc(pickf('overview'))}</p>
-      <div class="case-hero"><img src="${c.cover}" alt="${esc(c.title)}" loading="lazy"></div>
-      ${c.video?`<div class="case-video"><video controls playsinline preload="metadata" src="${c.video}"></video></div><div class="case-video-cap">${esc(vCap)}</div>`:''}
+      ${c.videoPoster?'':`<div class="case-hero"><img src="${c.cover}" alt="${esc(c.title)}" loading="lazy"></div>`}
+      ${c.video?`<div class="case-video"><video controls playsinline preload="metadata" src="${c.video}"${c.videoPoster?` poster="${c.videoPoster}"`:''}></video></div><div class="case-video-cap">${esc(vCap)}</div>`:''}
       ${secs}
     </div>`;
   caseView.hidden=false;
