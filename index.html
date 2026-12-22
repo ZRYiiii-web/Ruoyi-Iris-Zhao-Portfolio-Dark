@@ -37,13 +37,15 @@ a{color:inherit}
 .nav a{text-decoration:none;transition:color .25s}
 .nav a:hover{color:var(--ink)}
 @media(max-width:720px){.nav{gap:16px;font-size:11px}}
+.brand,.nav a,.lang button{white-space:nowrap}
+.brand,.lang{flex-shrink:0}
 
 /* ---------- Hero ---------- */
 .hero{padding:110px 0 80px;position:relative}
 .eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:26px}
 .hero h1{font-family:Georgia,serif;font-weight:600;font-size:clamp(40px,6.4vw,72px);line-height:1.12;letter-spacing:-.01em;max-width:16ch}
 .hero h1 em{font-style:normal;color:var(--green)}
-.hero .zh{margin-top:18px;font-family:Georgia,"Songti SC",serif;font-size:18px;color:var(--muted);letter-spacing:.06em}
+.hero .tagline{margin-top:18px;font-family:Georgia,"Songti SC",serif;font-size:18px;color:var(--muted);letter-spacing:.06em}
 .lede{margin-top:28px;max-width:60ch;font-size:17px;color:#c6c5bf}
 .meta{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px 12px}
 .chip{font-size:12px;letter-spacing:.04em;color:var(--green);background:var(--green-soft);border:1px solid transparent;border-radius:999px;padding:6px 14px}
@@ -163,7 +165,7 @@ body.in-case > *:not(#case-view){display:none}
 .about-portrait{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
 .about-portrait img{width:100%;height:100%;object-fit:cover;display:block}
 .about h2{font-family:Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600}
-.about .zh{font-family:Georgia,"Songti SC",serif;color:var(--muted);margin-top:8px}
+.about .tagline{font-family:Georgia,"Songti SC",serif;color:var(--muted);margin-top:8px}
 .about p.bio{margin-top:18px;color:#cfcec8;font-size:15.5px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
 .fact{border-top:1px solid var(--line);padding-top:12px}
@@ -194,6 +196,26 @@ body.in-case > *:not(#case-view){display:none}
 .btn.solid:hover{background:#1a1a1c;color:#fff}
 .foot{margin-top:44px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
+/* ---------- Language switch ---------- */
+.lang{display:inline-flex;align-items:center;gap:2px;margin-left:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02)}
+.lang button{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;padding:4px 11px;border-radius:999px;font-family:inherit;font-size:11px;font-weight:500;line-height:1.2;letter-spacing:.08em;color:var(--muted);cursor:pointer;transition:color .25s,background .25s}
+.lang button:hover{color:var(--ink)}
+.lang button[aria-pressed="true"]{background:var(--green);color:#0b0b0c}
+.lang button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media(max-width:720px){.lang{padding:2px}.lang button{padding:4px 9px;font-size:10.5px}}
+@media(max-width:640px){.wrap{padding:0 18px}.nav{gap:14px}}
+@media(max-width:560px){.topbar-in{height:auto;flex-wrap:wrap;padding:9px 18px 8px;row-gap:6px}.brand{font-size:17px}.nav{width:100%;gap:8px;font-size:11px;letter-spacing:.1em}.lang{margin-left:auto}}
+
+/* ---------- Chinese typography ---------- */
+html[lang="zh-CN"] .serif,html[lang="zh-CN"] .hero h1,html[lang="zh-CN"] .r-title,html[lang="zh-CN"] .sec-title,html[lang="zh-CN"] .about h2,html[lang="zh-CN"] .contact h2,html[lang="zh-CN"] .c-title,html[lang="zh-CN"] .case-title,html[lang="zh-CN"] .quote,html[lang="zh-CN"] .mini h3,html[lang="zh-CN"] .tl h3,html[lang="zh-CN"] .case-sec h3{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","STZhongsong","SimSun",Georgia,"Times New Roman",serif}
+html[lang="zh-CN"] .hero h1{max-width:15em;line-height:1.26;letter-spacing:.01em}
+html[lang="zh-CN"] .hero .tagline,html[lang="zh-CN"] .about .tagline{font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:16px;letter-spacing:.14em}
+html[lang="zh-CN"] .c-title,html[lang="zh-CN"] .r-title,html[lang="zh-CN"] .case-title,html[lang="zh-CN"] .case-teaser,html[lang="zh-CN"] .c-teaser,html[lang="zh-CN"] .quote,html[lang="zh-CN"] .mini h3,html[lang="zh-CN"] .tl h3,html[lang="zh-CN"] .case-sec h3{letter-spacing:.01em}
+html[lang="zh-CN"] .case-teaser,html[lang="zh-CN"] .c-teaser,html[lang="zh-CN"] .quote{font-style:normal}
+html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] .sec-num,html[lang="zh-CN"] .r-kicker,html[lang="zh-CN"] .case-tags,html[lang="zh-CN"] .c-tags{letter-spacing:.16em}
+html[lang="zh-CN"] .sec-note{font-size:13px;letter-spacing:.02em;max-width:42ch}
+html[lang="zh-CN"] .lang button{letter-spacing:.04em}
+
 /* ---------- Reveal ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
@@ -205,91 +227,95 @@ body.in-case > *:not(#case-view){display:none}
 <div class="topbar">
   <div class="wrap topbar-in">
     <div class="brand">Ruoyi Zhao<span>.</span></div>
-    <nav class="nav">
-      <a href="#research">Research</a>
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#research" data-zh="研究">Research</a>
+      <a href="#work" data-zh="作品">Work</a>
+      <a href="#about" data-zh="关于">About</a>
+      <a href="#contact" data-zh="联系">Contact</a>
+      <div class="lang" role="group" aria-label="Language / 语言">
+        <button type="button" data-setlang="en" aria-pressed="true">EN</button>
+        <button type="button" data-setlang="zh" aria-pressed="false" lang="zh-CN">中文</button>
+      </div>
     </nav>
   </div>
 </div>
 
 <!-- ===== Hero ===== -->
 <header class="hero wrap">
-  <div class="eyebrow">Design · Interaction · Technology · Portfolio 2026</div>
-  <h1 class="serif">Making the unseen <em>tangible</em>, the complex clear, and insight actionable.</h1>
-  <div class="zh">始于好奇。落于实践。</div>
-  <p class="lede">I’m a Digital Media Technology undergraduate exploring the intersection of human-centered AI, interaction design and product thinking — turning behavioural and organisational data into feedback people can understand, trust and act on.</p>
+  <div class="eyebrow" data-zh="设计 · 交互 · 技术 · 作品集 2026">Design · Interaction · Technology · Portfolio 2026</div>
+  <h1 class="serif" data-zh="让看不见的变得&lt;em&gt;可感&lt;/em&gt;，让复杂的变得清晰，让洞察可以行动。">Making the unseen <em>tangible</em>, the complex clear, and insight actionable.</h1>
+  <div class="tagline" data-zh="始于好奇。落于实践。">Curious by nature. Hands-on by choice.</div>
+  <p class="lede" data-zh="我是一名数字媒体技术专业的本科生，专注于以人为本的 AI、交互设计与产品思维的交叉领域——把行为与组织的数据，转化为人们能够理解、信任并据此行动的反馈。">I’m a Digital Media Technology undergraduate exploring the intersection of human-centered AI, interaction design and product thinking — turning behavioural and organisational data into feedback people can understand, trust and act on.</p>
   <div class="meta">
-    <span class="chip">Human-Centered AI</span>
-    <span class="chip">Interaction Design</span>
-    <span class="chip">Product</span>
-    <span class="chip ghost">Beijing, China</span>
-    <span class="chip ghost">IELTS 7.0</span>
+    <span class="chip" data-zh="以人为本的 AI">Human-Centered AI</span>
+    <span class="chip" data-zh="交互设计">Interaction Design</span>
+    <span class="chip" data-zh="产品">Product</span>
+    <span class="chip ghost" data-zh="中国 · 北京">Beijing, China</span>
+    <span class="chip ghost" data-zh="雅思 7.0">IELTS 7.0</span>
   </div>
-  <a class="scroll" href="#research">Explore my work ↓</a>
+  <a class="scroll" href="#research" data-zh="查看我的作品 ↓">Explore my work ↓</a>
 </header>
 
 <!-- ===== 01 Research ===== -->
 <section class="section wrap" id="research">
   <div class="sec-head reveal">
     <div>
-      <div class="sec-num">01 — Research</div>
-      <div class="sec-title serif">Where the research sits</div>
+      <div class="sec-num" data-zh="01 — 研究">01 — Research</div>
+      <div class="sec-title serif" data-zh="研究所在的位置">Where the research sits</div>
     </div>
-    <div class="sec-note">A peer-reviewed project that redirected my practice from technical accuracy toward real-world usefulness.</div>
+    <div class="sec-note" data-zh="一个同行评审的研究项目，让我的实践从追求技术准确，转向关注真实世界的可用性。">A peer-reviewed project that redirected my practice from technical accuracy toward real-world usefulness.</div>
   </div>
 
   <div class="research">
     <div class="reveal">
-      <div class="r-kicker">First-author poster · IEEE VRW 2026</div>
+      <div class="r-kicker" data-zh="一作海报 · IEEE VRW 2026">First-author poster · IEEE VRW 2026</div>
       <div class="r-title serif">BounceCoach</div>
-      <div class="r-sub">Real-time basketball dribbling feedback · Computer vision + LLM interaction system · Team project, 2025–26</div>
+      <div class="r-sub" data-zh="实时篮球运球反馈 · 计算机视觉 + 大模型交互系统 · 团队项目，2025–26">Real-time basketball dribbling feedback · Computer vision + LLM interaction system · Team project, 2025–26</div>
       <div class="r-body">
-        <p><strong>The question.</strong> I spent countless hours repeating dribbling drills with no reliable way to tell whether I was improving. Professional athletes have coaches and performance data behind them; I had only a vague sense that something was off. How can technology help someone identify the gap in their own performance — and make one targeted change?</p>
-        <p><strong>The build.</strong> The system captures training video, estimates pose through <strong>MediaPipe and YOLO</strong> keypoints, and detects dribble states to quantify total dribbles, effective dribbles and left–right balance. Relative-depth features were tested to separate between-the-legs from front-crossover dribbles — a failure case that forced us through several detection routes. Metrics computed in Python are passed to an LLM (<strong>GLM-4</strong>) under constrained prompts.</p>
-        <p><strong>The interface.</strong> Guidance is overlaid on the player’s <strong>live field of view</strong>: spatial, immediate feedback that can be corrected on the spot, instead of a static report read after the session.</p>
-        <p><strong>The finding.</strong> Recognition accuracy did not predict usefulness. Beginners still misread what an “effective dribble” meant, distrusted the number, and did not know what to change the next day. Stronger prompts reduced model error without moving comprehension or trust. Accuracy, comprehension, trust and behaviour change are separate problems needing separate evidence.</p>
-        <div class="quote serif">However accurate the model, the system fails if the person on the other end cannot read it and respond.</div>
-        <p><strong>What it produced.</strong> A working prototype, a poster accepted at IEEE VRW 2026 as first author, and a contribution to a related patent application.</p>
+        <p data-zh="&lt;strong&gt;问题。&lt;/strong&gt;我花了无数个小时重复运球训练，却始终没有一个可靠的方式告诉我自己是否在进步。职业运动员身后有教练和数据；而我只有一个模糊的感觉：哪里不太对。技术能否帮一个人看见自己表现里的差距——并做出一次有针对性的改变？"><strong>The question.</strong> I spent countless hours repeating dribbling drills with no reliable way to tell whether I was improving. Professional athletes have coaches and performance data behind them; I had only a vague sense that something was off. How can technology help someone identify the gap in their own performance — and make one targeted change?</p>
+        <p data-zh="&lt;strong&gt;构建。&lt;/strong&gt;系统采集训练视频，通过 &lt;strong&gt;MediaPipe 与 YOLO&lt;/strong&gt; 关键点估计姿态，并识别运球状态，量化总运球数、有效运球数与左右手均衡度。我们尝试用相对深度特征区分析胯下运球与体前变向——这个失败案例迫使我们换了好几条检测路线。由 Python 计算出的指标，在受限提示词下传给大模型（&lt;strong&gt;GLM-4&lt;/strong&gt;）。"><strong>The build.</strong> The system captures training video, estimates pose through <strong>MediaPipe and YOLO</strong> keypoints, and detects dribble states to quantify total dribbles, effective dribbles and left–right balance. Relative-depth features were tested to separate between-the-legs from front-crossover dribbles — a failure case that forced us through several detection routes. Metrics computed in Python are passed to an LLM (<strong>GLM-4</strong>) under constrained prompts.</p>
+        <p data-zh="&lt;strong&gt;界面。&lt;/strong&gt;指导信息叠加在球员的&lt;strong&gt;实时视野&lt;/strong&gt;之上：空间化的、即时的反馈，可以当场调整，而不是训练结束后才去读一份静态报告。"><strong>The interface.</strong> Guidance is overlaid on the player’s <strong>live field of view</strong>: spatial, immediate feedback that can be corrected on the spot, instead of a static report read after the session.</p>
+        <p data-zh="&lt;strong&gt;发现。&lt;/strong&gt;识别准确率并不能预测有用性。新手仍然误解“有效运球”的含义，不信任那个数字，也不知道第二天该改什么。更强的提示词降低了模型误差，却没能提升理解或信任。准确、理解、信任与行为改变，是各自需要证据的独立问题。"><strong>The finding.</strong> Recognition accuracy did not predict usefulness. Beginners still misread what an “effective dribble” meant, distrusted the number, and did not know what to change the next day. Stronger prompts reduced model error without moving comprehension or trust. Accuracy, comprehension, trust and behaviour change are separate problems needing separate evidence.</p>
+        <div class="quote serif" data-zh="模型再准，如果对面的人读不懂、也无法回应，系统就是失败的。">However accurate the model, the system fails if the person on the other end cannot read it and respond.</div>
+        <p data-zh="&lt;strong&gt;产出。&lt;/strong&gt;一个可运行的原型，一篇以第一作者被 IEEE VRW 2026 接收的海报，以及一项相关专利申请的贡献。"><strong>What it produced.</strong> A working prototype, a poster accepted at IEEE VRW 2026 as first author, and a contribution to a related patent application.</p>
       </div>
       <div class="tags">
-        <span class="tag">Computer Vision</span>
-        <span class="tag">Pose Estimation</span>
-        <span class="tag">LLM Prompting</span>
-        <span class="tag">AR Overlay</span>
-        <span class="tag">User Testing</span>
+        <span class="tag" data-zh="计算机视觉">Computer Vision</span>
+        <span class="tag" data-zh="姿态估计">Pose Estimation</span>
+        <span class="tag" data-zh="大模型提示词">LLM Prompting</span>
+        <span class="tag" data-zh="AR 叠加">AR Overlay</span>
+        <span class="tag" data-zh="用户测试">User Testing</span>
       </div>
       <div class="r-actions">
-        <a class="btn solid" href="https://www.computer.org/csdl/proceedings-article/vrw/2026/052900b168/2gdpKxrUB2w" target="_blank" rel="noopener">Paper · IEEE VRW 2026</a>
-        <a class="btn" href="https://aka.doubaocdn.com/s/dmzpBDABE8" target="_blank" rel="noopener">Poster · IEEE VRW 2026</a>
+        <a class="btn solid" href="https://www.computer.org/csdl/proceedings-article/vrw/2026/052900b168/2gdpKxrUB2w" target="_blank" rel="noopener" data-zh="论文 · IEEE VRW 2026">Paper · IEEE VRW 2026</a>
+        <a class="btn" href="https://aka.doubaocdn.com/s/dmzpBDABE8" target="_blank" rel="noopener" data-zh="海报 · IEEE VRW 2026">Poster · IEEE VRW 2026</a>
       </div>
     </div>
 
     <div class="reveal">
       <div class="panel">
-        <div class="panel-h">System pipeline</div>
+        <div class="panel-h" data-zh="系统流程">System pipeline</div>
         <div class="flow">
-          <div class="node">Training video<small>single camera, live capture</small></div>
+          <div class="node" data-zh="训练视频&lt;small&gt;单摄像头，实时采集&lt;/small&gt;">Training video<small>single camera, live capture</small></div>
           <div class="arrow"></div>
-          <div class="node">Pose &amp; motion estimation<small>MediaPipe · YOLO keypoints · relative depth</small></div>
+          <div class="node" data-zh="姿态与运动估计&lt;small&gt;MediaPipe · YOLO 关键点 · 相对深度&lt;/small&gt;">Pose &amp; motion estimation<small>MediaPipe · YOLO keypoints · relative depth</small></div>
           <div class="arrow"></div>
-          <div class="node">Dribble state &amp; metrics<small>total · effective · left–right balance</small></div>
+          <div class="node" data-zh="运球状态与指标&lt;small&gt;总数 · 有效数 · 左右均衡&lt;/small&gt;">Dribble state &amp; metrics<small>total · effective · left–right balance</small></div>
           <div class="arrow"></div>
-          <div class="node">Guidance generation<small>structured input → GLM-4, constrained prompts</small></div>
+          <div class="node" data-zh="指导生成&lt;small&gt;结构化输入 → GLM-4，受限提示词&lt;/small&gt;">Guidance generation<small>structured input → GLM-4, constrained prompts</small></div>
           <div class="arrow"></div>
-          <div class="node hl">Live-view overlay<small>spatial feedback the player can act on now</small></div>
+          <div class="node hl" data-zh="实时视野叠加&lt;small&gt;球员当下即可行动的空间化反馈&lt;/small&gt;">Live-view overlay<small>spatial feedback the player can act on now</small></div>
         </div>
         <div class="facts">
-          <div class="fact"><b>Role</b><span>Recognition pipeline · LLM integration · prompt design</span></div>
-          <div class="fact"><b>Output</b><span>IEEE VRW 2026 poster, first author</span></div>
-          <div class="fact"><b>Method</b><span>Prototype iteration · user testing</span></div>
-          <div class="fact"><b>Patents</b><span>Contributor, related application</span></div>
+          <div class="fact" data-zh="&lt;b&gt;角色&lt;/b&gt;&lt;span&gt;识别流程 · 大模型接入 · 提示词设计&lt;/span&gt;"><b>Role</b><span>Recognition pipeline · LLM integration · prompt design</span></div>
+          <div class="fact" data-zh="&lt;b&gt;产出&lt;/b&gt;&lt;span&gt;IEEE VRW 2026 海报，第一作者&lt;/span&gt;"><b>Output</b><span>IEEE VRW 2026 poster, first author</span></div>
+          <div class="fact" data-zh="&lt;b&gt;方法&lt;/b&gt;&lt;span&gt;原型迭代 · 用户测试&lt;/span&gt;"><b>Method</b><span>Prototype iteration · user testing</span></div>
+          <div class="fact" data-zh="&lt;b&gt;专利&lt;/b&gt;&lt;span&gt;相关专利申请贡献者&lt;/span&gt;"><b>Patents</b><span>Contributor, related application</span></div>
         </div>
         <div class="r-video">
           <video controls preload="metadata" src="assets/dribble-demo.mp4"></video>
         </div>
-        <div class="video-cap">Demo · DribbleIQ concept walkthrough</div>
+        <div class="video-cap" data-zh="演示 · DribbleIQ 概念走查">Demo · DribbleIQ concept walkthrough</div>
       </div>
     </div>
   </div>
@@ -299,59 +325,59 @@ body.in-case > *:not(#case-view){display:none}
 <section class="section wrap" id="work">
   <div class="sec-head reveal">
     <div>
-      <div class="sec-num">02 — Selected Work</div>
-      <div class="sec-title serif">Four ways of making the invisible visible</div>
+      <div class="sec-num" data-zh="02 — 精选作品">02 — Selected Work</div>
+      <div class="sec-title serif" data-zh="让看不见的东西被看见的四种方式">Four ways of making the invisible visible</div>
     </div>
-    <div class="sec-note">Each project turns an abstract process into something a person can see, discuss and act on — across sport, health, ethics and daily life.</div>
+    <div class="sec-note" data-zh="每个项目都把一段抽象的过程，变成一个人能看见、能讨论、能行动的东西——跨越运动、健康、伦理与日常。">Each project turns an abstract process into something a person can see, discuss and act on — across sport, health, ethics and daily life.</div>
   </div>
 
   <div class="works">
 
-    <a class="card card-link reveal" href="#case/bodybuddy" aria-label="View BodyBuddy case">
+    <a class="card card-link reveal" href="#case/bodybuddy" aria-label="View BodyBuddy case" data-zh-aria="查看 BodyBuddy 案例">
       <div class="card-media"><img src="assets/bodybuddy.webp" alt="BodyBuddy — body education toolkit for girls" loading="lazy"></div>
       <div class="card-body">
-        <div class="c-top"><span class="c-tags">Education · Play · Service Design</span><span class="c-case">View case ↗</span><span class="c-date">2025.3 – 2025.9</span></div>
+        <div class="c-top"><span class="c-tags" data-zh="教育 · 游戏 · 服务设计">Education · Play · Service Design</span><span class="c-case" data-zh="查看案例 ↗">View case ↗</span><span class="c-date">2025.3 – 2025.9</span></div>
         <h3 class="c-title serif">BodyBuddy</h3>
-        <div class="c-teaser">A gentler way to learn about the body.</div>
-        <div class="c-meta"><b>Role:</b> Product &amp; Interaction Designer · <b>Methods:</b> Interviews · Stakeholder mapping · Service design · Physical prototyping · <b>Tools:</b> Figma · 3D modeling · 3D printing</div>
-        <p class="c-desc">A body-education toolkit for girls in underserved rural communities. Projection, cards and guided play support learning, alongside a service concept connecting teachers and donors. Card categories cover understanding, protection, help-seeking and emotional support; the companion app only extends and records what the game began.</p>
-        <div class="decision"><b>Design decision</b>Choose the medium before the technology. The constraint came from the user’s real conditions, not a preference for high-tech. Concept design, not field-tested.</div>
+        <div class="c-teaser" data-zh="一种更温柔的身体认知方式。">A gentler way to learn about the body.</div>
+        <div class="c-meta" data-zh="&lt;b&gt;角色：&lt;/b&gt;产品与交互设计师 · &lt;b&gt;方法：&lt;/b&gt;访谈 · 利益相关者地图 · 服务设计 · 实体原型 · &lt;b&gt;工具：&lt;/b&gt;Figma · 三维建模 · 3D 打印"><b>Role:</b> Product &amp; Interaction Designer · <b>Methods:</b> Interviews · Stakeholder mapping · Service design · Physical prototyping · <b>Tools:</b> Figma · 3D modeling · 3D printing</div>
+        <p class="c-desc" data-zh="一套面向乡村地区女孩的身体教育工具包。投影、卡片与引导式游戏共同支持学习，并配有一套连接教师与捐赠者的服务构想。卡片分为认识、保护、求助与情感支持四类；配套 App 只负责延伸和记录游戏已经开始的事。">A body-education toolkit for girls in underserved rural communities. Projection, cards and guided play support learning, alongside a service concept connecting teachers and donors. Card categories cover understanding, protection, help-seeking and emotional support; the companion app only extends and records what the game began.</p>
+        <div class="decision" data-zh="&lt;b&gt;设计决策&lt;/b&gt;先选媒介，再谈技术。约束来自使用者的真实条件，而不是对高科技的偏好。概念设计阶段，未做实地测试。"><b>Design decision</b>Choose the medium before the technology. The constraint came from the user’s real conditions, not a preference for high-tech. Concept design, not field-tested.</div>
       </div>
     </a>
 
-    <a class="card card-link reveal" href="#case/dribbleiq" aria-label="View DribbleIQ case">
+    <a class="card card-link reveal" href="#case/dribbleiq" aria-label="View DribbleIQ case" data-zh-aria="查看 DribbleIQ 案例">
       <div class="card-media"><img src="assets/dribble.webp" alt="DribbleIQ — wearable and app basketball training" loading="lazy"></div>
       <div class="card-body">
-        <div class="c-top"><span class="c-tags">Sports · Wearables · AI</span><span class="c-case">View case ↗</span><span class="c-date">2025.10 – 2026.5</span></div>
+        <div class="c-top"><span class="c-tags" data-zh="运动 · 可穿戴 · AI">Sports · Wearables · AI</span><span class="c-case" data-zh="查看案例 ↗">View case ↗</span><span class="c-date">2025.10 – 2026.5</span></div>
         <h3 class="c-title serif">DribbleIQ</h3>
-        <div class="c-teaser">From movement to meaningful feedback.</div>
-        <div class="c-meta"><b>Role:</b> Product Designer &amp; Software Developer · <b>Methods:</b> Interviews · Movement analysis · Wearable prototyping · Computer vision · <b>Tools:</b> Figma · Python · YOLO · OpenCV · MediaPipe</div>
-        <p class="c-desc">An intelligent basketball training concept connecting wearable sensing, a companion app and computer vision. Wearable explorations focus on the hand, elbow and back; the app keeps training records and feedback in the player’s ongoing practice. Built on BounceCoach’s analysis, it adds levels, ranking and rewards to answer a question BounceCoach exposed: why would a player return the next day?</p>
-        <div class="decision"><b>Design decision</b>Design for the return visit, not the first read. Motivation is part of the information architecture.</div>
+        <div class="c-teaser" data-zh="从动作到有意义的反馈。">From movement to meaningful feedback.</div>
+        <div class="c-meta" data-zh="&lt;b&gt;角色：&lt;/b&gt;产品设计师 &amp; 软件开发 · &lt;b&gt;方法：&lt;/b&gt;访谈 · 动作分析 · 可穿戴原型 · 计算机视觉 · &lt;b&gt;工具：&lt;/b&gt;Figma · Python · YOLO · OpenCV · MediaPipe"><b>Role:</b> Product Designer &amp; Software Developer · <b>Methods:</b> Interviews · Movement analysis · Wearable prototyping · Computer vision · <b>Tools:</b> Figma · Python · YOLO · OpenCV · MediaPipe</div>
+        <p class="c-desc" data-zh="一个连接可穿戴传感、配套 App 与计算机视觉的智能篮球训练构想。可穿戴探索集中在手部、肘部与背部；App 把训练记录与反馈留在球员持续的训练过程中。它建立在 BounceCoach 的分析之上，加入等级、排名与奖励，去回答 BounceCoach 暴露出的那个问题：球员为什么第二天还会再来？">An intelligent basketball training concept connecting wearable sensing, a companion app and computer vision. Wearable explorations focus on the hand, elbow and back; the app keeps training records and feedback in the player’s ongoing practice. Built on BounceCoach’s analysis, it adds levels, ranking and rewards to answer a question BounceCoach exposed: why would a player return the next day?</p>
+        <div class="decision" data-zh="&lt;b&gt;设计决策&lt;/b&gt;为“下一次再来”设计，而不是为“第一次看懂”设计。动机本身就是信息架构的一部分。"><b>Design decision</b>Design for the return visit, not the first read. Motivation is part of the information architecture.</div>
       </div>
     </a>
 
-    <a class="card card-link reveal" href="#case/beyond-the-loop" aria-label="View Beyond the Loop case">
+    <a class="card card-link reveal" href="#case/beyond-the-loop" aria-label="View Beyond the Loop case" data-zh-aria="查看 Beyond the Loop 案例">
       <div class="card-media"><img src="assets/loop.webp" alt="Beyond the Loop — VR serious game about recommendation algorithms" loading="lazy"></div>
       <div class="card-body">
-        <div class="c-top"><span class="c-tags">VR · Algorithms · Serious Game</span><span class="c-case">View case ↗</span><span class="c-date">2026.5 – 2026.7</span></div>
+        <div class="c-top"><span class="c-tags" data-zh="VR · 算法 · 严肃游戏">VR · Algorithms · Serious Game</span><span class="c-case" data-zh="查看案例 ↗">View case ↗</span><span class="c-date">2026.5 – 2026.7</span></div>
         <h3 class="c-title serif">Beyond the Loop</h3>
-        <div class="c-teaser">Step inside the logic of a recommendation.</div>
-        <div class="c-meta"><b>Role:</b> Interaction Designer &amp; VR Developer · <b>Methods:</b> User research · Spatial storytelling · VR interaction · User testing · <b>Tools:</b> Unity · Blender</div>
-        <p class="c-desc">A VR serious game that makes personalized recommendations and filter bubbles spatial and experiential. A commercial street, library, maze and balance space translate abstract ideas into places to explore; gaze and choice form a feedback loop, and exploration beyond familiar preferences opens up room for change.</p>
-        <div class="decision"><b>Design decision</b>Explain by embodiment. Give the audience the mechanism as experience, not as copy.</div>
+        <div class="c-teaser" data-zh="走进一次推荐背后的逻辑。">Step inside the logic of a recommendation.</div>
+        <div class="c-meta" data-zh="&lt;b&gt;角色：&lt;/b&gt;交互设计师 &amp; VR 开发 · &lt;b&gt;方法：&lt;/b&gt;用户研究 · 空间叙事 · VR 交互 · 用户测试 · &lt;b&gt;工具：&lt;/b&gt;Unity · Blender"><b>Role:</b> Interaction Designer &amp; VR Developer · <b>Methods:</b> User research · Spatial storytelling · VR interaction · User testing · <b>Tools:</b> Unity · Blender</div>
+        <p class="c-desc" data-zh="一款把个性化推荐与信息茧房变成空间体验的 VR 严肃游戏。商业街、图书馆、迷宫与平衡空间，把抽象概念转译成可以探索的场所；注视与选择构成反馈回路，而走出熟悉偏好的探索，为改变留出了空间。">A VR serious game that makes personalized recommendations and filter bubbles spatial and experiential. A commercial street, library, maze and balance space translate abstract ideas into places to explore; gaze and choice form a feedback loop, and exploration beyond familiar preferences opens up room for change.</p>
+        <div class="decision" data-zh="&lt;b&gt;设计决策&lt;/b&gt;用身体去解释。把机制作为体验交给观众，而不是作为文案。"><b>Design decision</b>Explain by embodiment. Give the audience the mechanism as experience, not as copy.</div>
       </div>
     </a>
 
-    <a class="card card-link reveal" href="#case/dietary-traces" aria-label="View Dietary Traces case">
+    <a class="card card-link reveal" href="#case/dietary-traces" aria-label="View Dietary Traces case" data-zh-aria="查看 Dietary Traces 案例">
       <div class="card-media"><img src="assets/dietary-cover.jpg" alt="Dietary Traces — interactive installation on diet and aging" loading="lazy"></div>
       <div class="card-body">
-        <div class="c-top"><span class="c-tags">Installation · Data · Interaction</span><span class="c-case">View case ↗</span><span class="c-date">2026.7 – 2026.10</span></div>
+        <div class="c-top"><span class="c-tags" data-zh="装置 · 数据 · 交互">Installation · Data · Interaction</span><span class="c-case" data-zh="查看案例 ↗">View case ↗</span><span class="c-date">2026.7 – 2026.10</span></div>
         <h3 class="c-title serif">Dietary Traces</h3>
-        <div class="c-teaser">Making the invisible effects of everyday choices tangible.</div>
-        <div class="c-meta"><b>Role:</b> Interaction Designer &amp; Prototype Developer · <b>Methods:</b> Data translation · Tangible interaction · Physical prototyping · On-site testing · <b>Tools:</b> Arduino · React · NFC</div>
-        <p class="c-desc">An interactive installation exploring diet and aging through physical cards, adjustable inputs and visual changes across body systems; a printed receipt gives the experience a tangible ending. Food cards and a quantity dial make input physical; users explore brain, cardiovascular, musculoskeletal and liver-related views.</p>
-        <div class="decision"><b>Design decision</b>Information architecture is a behavioural decision. Layout carries consequences before styling does.</div>
+        <div class="c-teaser" data-zh="让日常选择中看不见的影响变得可感。">Making the invisible effects of everyday choices tangible.</div>
+        <div class="c-meta" data-zh="&lt;b&gt;角色：&lt;/b&gt;交互设计师 &amp; 原型开发 · &lt;b&gt;方法：&lt;/b&gt;数据转译 · 实体交互 · 实体原型 · 现场测试 · &lt;b&gt;工具：&lt;/b&gt;Arduino · React · NFC"><b>Role:</b> Interaction Designer &amp; Prototype Developer · <b>Methods:</b> Data translation · Tangible interaction · Physical prototyping · On-site testing · <b>Tools:</b> Arduino · React · NFC</div>
+        <p class="c-desc" data-zh="一件探讨饮食与衰老的交互装置：通过实体卡片、可调节的输入与各身体系统的视觉变化展开体验，最后打印出一张小票，给这段经历一个可带走的结尾。食物卡片与份量旋钮让输入变成实体动作；用户可以探索大脑、心血管、骨骼肌肉与肝脏相关的视图。">An interactive installation exploring diet and aging through physical cards, adjustable inputs and visual changes across body systems; a printed receipt gives the experience a tangible ending. Food cards and a quantity dial make input physical; users explore brain, cardiovascular, musculoskeletal and liver-related views.</p>
+        <div class="decision" data-zh="&lt;b&gt;设计决策&lt;/b&gt;信息架构是一个关于行为的决定。在样式之前，版式就已经在承担后果。"><b>Design decision</b>Information architecture is a behavioural decision. Layout carries consequences before styling does.</div>
       </div>
     </a>
 
@@ -362,31 +388,31 @@ body.in-case > *:not(#case-view){display:none}
     <div class="other-grid">
       <div class="other-media"><img src="assets/otherwork/otherwork-cover.jpg" alt="Other works — three shorter studies" loading="lazy"></div>
       <div class="other-body">
-        <div class="sec-num">05 — Other Works · Three shorter studies</div>
-        <p class="other-lead">A learning product, a three-minute AIGC micro-drama and an AI SaaS platform — three shorter engagements shown as selected visuals rather than full case studies. What they share is one question: how a product explains itself to the person using it.</p>
+        <div class="sec-num" data-zh="05 — 其他作品 · 三个更短的研究">05 — Other Works · Three shorter studies</div>
+        <p class="other-lead" data-zh="一个学习产品、一部三分钟的 AIGC 微短剧、一个 AI SaaS 平台——三个较短的参与项目，以精选视觉呈现，而非完整案例。它们共享同一个问题：一个产品如何向正在使用它的人解释自己。">A learning product, a three-minute AIGC micro-drama and an AI SaaS platform — three shorter engagements shown as selected visuals rather than full case studies. What they share is one question: how a product explains itself to the person using it.</p>
         <div class="minis">
           <div class="mini">
             <img src="assets/otherwork/mentra-ui.webp" alt="Mentra learning product" loading="lazy">
             <div>
               <h3>Mentra <span class="m-date">2025.08 – 10</span></h3>
-              <div class="m-tags">Product Strategy · UX Design</div>
-              <p>An AI-assisted English-learning platform redesigned for engagement and study continuity. Led competitive analysis, refined product structure, and coordinated high-fidelity UX prototypes.</p>
+              <div class="m-tags" data-zh="产品策略 · UX 设计">Product Strategy · UX Design</div>
+              <p data-zh="一个 AI 辅助英语学习平台，为提升参与度与学习连续性而重构。负责竞品分析、优化产品结构，并统筹高保真 UX 原型。">An AI-assisted English-learning platform redesigned for engagement and study continuity. Led competitive analysis, refined product structure, and coordinated high-fidelity UX prototypes.</p>
             </div>
           </div>
           <div class="mini">
             <img src="assets/otherwork/stitch-street.jpg" alt="Stitching the Future AIGC micro-drama" loading="lazy">
             <div>
-              <h3>Stitching the Future · 绣忆未来 <span class="m-date">2026</span></h3>
-              <div class="m-tags">AIGC Micro-Drama</div>
-              <p>A three-minute film about craft, return and home. Refined prompts and built character sheets so identity held shot to shot, keeping one visual style from first frame to final cut. Tools: Midjourney · Stable Diffusion · Lovart.</p>
+              <h3 data-zh="绣忆未来 · Stitching the Future <span class='m-date'>2026</span>">Stitching the Future <span class="m-date">2026</span></h3>
+              <div class="m-tags" data-zh="AIGC 微短剧">AIGC Micro-Drama</div>
+              <p data-zh="一部关于手艺、归来与故乡的三分钟短片。反复打磨提示词，建立角色设定图，让人物身份在镜头之间保持一致，从第一帧到最终成片维持同一种视觉风格。工具：Midjourney · Stable Diffusion · Lovart。">A three-minute film about craft, return and home. Refined prompts and built character sheets so identity held shot to shot, keeping one visual style from first frame to final cut. Tools: Midjourney · Stable Diffusion · Lovart.</p>
             </div>
           </div>
           <div class="mini">
             <img src="assets/otherwork/finco-hero.jpg" alt="Finco AI SaaS platform" loading="lazy">
             <div>
               <h3>Finco <span class="m-date">2026.07 – 10</span></h3>
-              <div class="m-tags">Product Design · Commercialization</div>
-              <p>AI SaaS platform for intelligent conversations, knowledge management and reusable skills. Product intern at Bank of Beijing Fintech: helped define subscription plans, usage entitlements, refund logic and growth incentives, and carried commercial modules to launch.</p>
+              <div class="m-tags" data-zh="产品设计 · 商业化">Product Design · Commercialization</div>
+              <p data-zh="面向智能对话、知识管理与可复用技能（Skills）的 AI SaaS 平台。北京银行金融科技产品实习生：参与定义订阅套餐、用量权益、退款逻辑与增长激励，并推动商业化模块上线。">AI SaaS platform for intelligent conversations, knowledge management and reusable skills. Product intern at Bank of Beijing Fintech: helped define subscription plans, usage entitlements, refund logic and growth incentives, and carried commercial modules to launch.</p>
             </div>
           </div>
         </div>
@@ -399,64 +425,64 @@ body.in-case > *:not(#case-view){display:none}
 <section class="section wrap" id="about">
   <div class="sec-head reveal">
     <div>
-      <div class="sec-num">About me</div>
-      <div class="sec-title serif">Curious by nature. Hands-on by choice.</div>
+      <div class="sec-num" data-zh="关于我">About me</div>
+      <div class="sec-title serif" data-zh="生而好奇，选择动手。">Curious by nature. Hands-on by choice.</div>
     </div>
-    <div class="sec-note">始于好奇。落于实践。</div>
+    <div class="sec-note" data-zh="始于好奇。落于实践。">Curious by nature. Hands-on by choice.</div>
   </div>
 
   <div class="about">
     <div class="about-portrait reveal"><img src="assets/iris-portrait.jpg" alt="Ruoyi (Iris) Zhao portrait" loading="lazy"></div>
     <div class="reveal">
-      <p class="bio">I’m a Digital Media Technology undergraduate exploring the intersection of human-centered AI, interaction design and product thinking. My technical background helps me build and test ideas; my design practice keeps asking who they serve, how they feel, and what people can do with them. I’m working toward a career in AI product management.</p>
+      <p class="bio" data-zh="我是一名数字媒体技术专业的本科生，探索以人为本的 AI、交互设计与产品思维的交叉地带。技术背景让我能动手搭建并验证想法；设计实践则不断追问：它为谁而做、他们感受如何、人们能拿它做什么。我的职业目标是 AI 产品管理。">I’m a Digital Media Technology undergraduate exploring the intersection of human-centered AI, interaction design and product thinking. My technical background helps me build and test ideas; my design practice keeps asking who they serve, how they feel, and what people can do with them. I’m working toward a career in AI product management.</p>
 
       <div class="facts">
-        <div class="fact"><b>Based in</b><span>Beijing, China</span></div>
-        <div class="fact"><b>Education</b><span>B.Eng. Digital Media Technology · NCUT · Sep 2023 – Jun 2027</span></div>
-        <div class="fact"><b>Focus</b><span>Human-Centered AI · Interaction Design · Product</span></div>
-        <div class="fact"><b>Languages</b><span>Chinese (native) · English (IELTS 7.0)</span></div>
+        <div class="fact" data-zh="&lt;b&gt;所在地&lt;/b&gt;&lt;span&gt;中国 · 北京&lt;/span&gt;"><b>Based in</b><span>Beijing, China</span></div>
+        <div class="fact" data-zh="&lt;b&gt;教育背景&lt;/b&gt;&lt;span&gt;数字媒体技术 工学学士 · 北方工业大学（NCUT）· 2023.09 – 2027.06&lt;/span&gt;"><b>Education</b><span>B.Eng. Digital Media Technology · NCUT · Sep 2023 – Jun 2027</span></div>
+        <div class="fact" data-zh="&lt;b&gt;方向&lt;/b&gt;&lt;span&gt;以人为本的 AI · 交互设计 · 产品&lt;/span&gt;"><b>Focus</b><span>Human-Centered AI · Interaction Design · Product</span></div>
+        <div class="fact" data-zh="&lt;b&gt;语言&lt;/b&gt;&lt;span&gt;中文（母语）· 英语（雅思 7.0）&lt;/span&gt;"><b>Languages</b><span>Chinese (native) · English (IELTS 7.0)</span></div>
       </div>
 
       <div class="timeline">
         <div class="tl">
-          <div class="t-kick">Product Practice · Nov 24, 2026 – Present</div>
-          <h3>Guangdong DO1 Information Technology Co., Ltd.</h3>
-          <p>Product intern: built a daily-report push workflow with AI tools, tracking each client project’s progress for the department head.</p>
+          <div class="t-kick" data-zh="产品实践 · 2026.11.24 – 至今">Product Practice · Nov 24, 2026 – Present</div>
+          <h3 data-zh="广东道一信息技术股份有限公司（DO1）">Guangdong DO1 Information Technology Co., Ltd.</h3>
+          <p data-zh="产品实习生：用 AI 工具搭建日报推送流程，为部门负责人追踪每个客户项目的进展。">Product intern: built a daily-report push workflow with AI tools, tracking each client project’s progress for the department head.</p>
         </div>
         <div class="tl">
-          <div class="t-kick">Research and Making · 2025.10 – 2026.3</div>
+          <div class="t-kick" data-zh="研究与制作 · 2025.10 – 2026.3">Research and Making · 2025.10 – 2026.3</div>
           <h3>BounceCoach · IEEE VRW 2026</h3>
-          <p>First-author poster research on computer vision for basketball training and understandable performance feedback.</p>
+          <p data-zh="以第一作者完成海报研究：计算机视觉在篮球训练中的应用，以及可理解的表现反馈。">First-author poster research on computer vision for basketball training and understandable performance feedback.</p>
         </div>
         <div class="tl">
-          <div class="t-kick">Product Practice · 2026.07 – 10</div>
-          <h3>Finco · AI SaaS, Bank of Beijing Fintech</h3>
-          <p>Product intern: commercialization modules, subscription and entitlement rules, conversational interactions and feedback management; wrote test cases to drive iterative releases.</p>
+          <div class="t-kick" data-zh="产品实践 · 2026.07 – 10">Product Practice · 2026.07 – 10</div>
+          <h3 data-zh="Finco · AI SaaS，北京银行金融科技">Finco · AI SaaS, Bank of Beijing Fintech</h3>
+          <p data-zh="产品实习生：负责商业化模块、订阅与权益规则、对话式交互与反馈管理；编写测试用例以推动迭代发布。">Product intern: commercialization modules, subscription and entitlement rules, conversational interactions and feedback management; wrote test cases to drive iterative releases.</p>
         </div>
         <div class="tl">
-          <div class="t-kick">Product Practice · 2025.08 – 10</div>
-          <h3>LangtonTAO · AI English Learning</h3>
-          <p>PM intern on an AI-driven English-learning mini-program — self-study, coach matching and learning reports aimed at retention.</p>
+          <div class="t-kick" data-zh="产品实践 · 2025.08 – 10">Product Practice · 2025.08 – 10</div>
+          <h3 data-zh="LangtonTAO · AI 英语学习">LangtonTAO · AI English Learning</h3>
+          <p data-zh="AI 驱动英语学习小程序的产品实习生——负责自学、教练匹配与学习报告，目标指向用户留存。">PM intern on an AI-driven English-learning mini-program — self-study, coach matching and learning reports aimed at retention.</p>
         </div>
       </div>
 
       <div class="recog">
-        <h4>Recognition</h4>
+        <h4 data-zh="荣誉">Recognition</h4>
         <ul>
-          <li>全国大学数字媒体竞赛 · 全国一等奖 · 2026</li>
-          <li>NCUT Innovation Scholarship · 2nd/3rd class, 2025 &amp; 2026</li>
-          <li>National College Digital Media Competition · Provincial 2nd Prize ×2, 2025</li>
-          <li>International College Mathematical Modeling · Excellence Award, 2024</li>
+          <li data-zh="全国大学数字媒体竞赛 · 全国一等奖 · 2026">National College Digital Media Competition · National First Prize · 2026</li>
+          <li data-zh="NCUT 创新奖学金 · 二/三等奖 · 2025 &amp; 2026">NCUT Innovation Scholarship · 2nd/3rd class, 2025 &amp; 2026</li>
+          <li data-zh="全国大学数字媒体竞赛 · 省级二等奖 ×2 · 2025">National College Digital Media Competition · Provincial 2nd Prize ×2, 2025</li>
+          <li data-zh="国际大学生数学建模竞赛 · 优秀奖 · 2024">International College Mathematical Modeling · Excellence Award, 2024</li>
         </ul>
       </div>
 
       <div class="recog" style="margin-top:24px">
-        <h4>Skills</h4>
+        <h4 data-zh="技能">Skills</h4>
         <div class="skill-chips">
-          <span>Figma</span><span>Unity</span><span>Blender</span><span>Python / YOLO</span><span>Physical prototyping</span><span>AI product design</span>
+          <span>Figma</span><span>Unity</span><span>Blender</span><span>Python / YOLO</span><span data-zh="实体原型">Physical prototyping</span><span data-zh="AI 产品设计">AI product design</span>
         </div>
       </div>
-      <p class="outside">Away from the screen — basketball, softball, photography, travel and piano.</p>
+      <p class="outside" data-zh="屏幕之外——篮球、垒球、摄影、旅行与钢琴。">Away from the screen — basketball, softball, photography, travel and piano.</p>
     </div>
   </div>
 </section>
@@ -464,16 +490,16 @@ body.in-case > *:not(#case-view){display:none}
 <!-- ===== Contact ===== -->
 <section class="contact wrap" id="contact">
   <div class="reveal">
-    <div class="sec-num" style="margin-bottom:18px">Contact</div>
-    <h2>Ideas are better when they’re shared.</h2>
-    <p>Open to research, product and collaboration opportunities in human-centered AI and interaction design. Reach out for projects, reviews or a closer look at the work.</p>
+    <div class="sec-num" style="margin-bottom:18px" data-zh="联系">Contact</div>
+    <h2 data-zh="想法，在分享中变得更好。">Ideas are better when they’re shared.</h2>
+    <p data-zh="欢迎围绕以人为本的 AI 与交互设计的研究、产品与合作机会联系我。无论是项目合作、作品评议，还是想更细致地了解这些作品，都欢迎来信。">Open to research, product and collaboration opportunities in human-centered AI and interaction design. Reach out for projects, reviews or a closer look at the work.</p>
     <div class="contact-links">
       <a class="btn solid" href="mailto:zhaoruoyi27@126.com">zhaoruoyi27@126.com</a>
-      <a class="btn" href="assets/CV-Ruoyi-Zhao.pdf" target="_blank" rel="noopener">CV · PDF</a>
+      <a class="btn" href="assets/CV-Ruoyi-Zhao.pdf" target="_blank" rel="noopener" data-zh="简历 · PDF">CV · PDF</a>
     </div>
     <div class="foot">
-      <span>Ruoyi Zhao · © 2026 · Made with curiosity 以好奇心而做</span>
-      <span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></span>
+      <span data-zh="Ruoyi Zhao · © 2026 · 以好奇心而做">Ruoyi Zhao · © 2026 · Made with curiosity</span>
+      <span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false" data-zh="回到顶部 ↑">Back to top ↑</a></span>
     </div>
   </div>
 </section>
@@ -529,7 +555,20 @@ const cases={
       {n:"01",title:"Learning with care",text:"The project examines access to body knowledge, age-appropriate learning and the role of teachers. Interviews, research and stakeholder mapping establish a context for approachable educational experiences.",imgs:[2,3]},
       {n:"02",title:"Knowledge through guided play",text:"Projection and cards create a shared focal point for learning. Card categories cover understanding, protection, help-seeking and emotional support, with a physical scoring element supporting the game structure.",imgs:[4,5,6,7]},
       {n:"03",title:"Beyond the object",text:"The prototype sits within classroom use and a wider support service. The companion app concept includes teaching guidance, donation tracking and teaching uploads, connecting the object with the people who make it useful.",imgs:[8,9]}
-    ]
+    ],
+    zh:{
+      tags:"教育 · 游戏 · 服务设计",
+      teaser:"一种更温柔的身体认知方式。",
+      role:"产品与交互设计师",
+      methods:"访谈 · 利益相关者地图 · 服务设计 · 实体原型",
+      tools:"Figma · 三维建模 · 3D 打印",
+      overview:"一套面向乡村地区女孩的身体教育工具包。投影、卡片与引导式游戏共同支持学习，并配有一套连接教师与捐赠者的服务构想。",
+      sections:[
+        {title:"带着关怀去学习",text:"项目考察身体知识的获取途径、适龄的学习方式以及教师所扮演的角色。通过访谈、调研与利益相关者地图，为一种平易近人的教育体验建立语境。"},
+        {title:"在引导式游戏中获得知识",text:"投影与卡片为学习创造了一个共同的焦点。卡片分为认识、保护、求助与情感支持四类，并有一个实体计分元素支撑游戏结构。"},
+        {title:"物件之外",text:"原型植根于课堂使用与更广泛的支持服务之中。配套 App 的构想包含教学指引、捐赠追踪与教学上传，把物件与让它真正有用的人连接起来。"}
+      ]
+    }
   },
   "dribbleiq":{
     cover:"assets/dribble.webp",
@@ -544,7 +583,20 @@ const cases={
       {n:"02",title:"A connected training experience",text:"The concept brings sensing, training guidance and reflection into one experience. Wearable explorations focus on the hand, elbow and back; the app gives training records and feedback a place in the player’s ongoing practice.",imgs:[12,13,14]},
       {n:"03",title:"Making feedback usable",text:"The app develops a visual language for training, performance reports and continued participation. The central design question is how to make detected movement understandable enough to inform the next session.",imgs:[15,16]},
       {n:"04",title:"From concept to implementation",text:"BounceCoach is the computer-vision training work shown alongside the wider DribbleIQ concept. It combines person and ball detection, pose analysis and generated training reports. This research was accepted as an IEEE VRW 2026 poster, and shifted my focus toward feedback people can understand and act on.",imgs:[17]}
-    ]
+    ],
+    zh:{
+      tags:"运动 · 可穿戴 · AI",
+      teaser:"从动作到有意义的反馈。",
+      role:"产品设计师 & 软件开发",
+      methods:"访谈 · 动作分析 · 可穿戴原型 · 计算机视觉",
+      overview:"一个连接可穿戴传感、配套 App 与计算机视觉的智能篮球训练构想。它探索球员如何理解自己的表现，并把反馈转化为训练。",
+      sections:[
+        {title:"问题",text:"独自训练时，进步往往难以判断。项目从业余篮球运动员出发，关注“重复一个动作”与“知道该改进什么”之间的差距。访谈与动作分析围绕节奏、姿态与控球展开。"},
+        {title:"连贯的训练体验",text:"这一构想把传感、训练指导与复盘整合为同一段体验。可穿戴探索聚焦手部、肘部与背部；App 则让训练记录与反馈在球员持续的训练中有了着落。"},
+        {title:"让反馈真正可用",text:"App 为训练、表现报告与持续参与建立了一套视觉语言。核心设计问题是：如何让被检测到的动作足够易懂，从而指导下一次训练。"},
+        {title:"从概念到实现",text:"BounceCoach 是与 DribbleIQ 整体构想并行的计算机视觉训练工作，结合了人与球的检测、姿态分析以及自动生成的训练报告。这项研究以海报形式被 IEEE VRW 2026 接收，也让我把重心转向人们能理解、能行动的反馈。"}
+      ]
+    }
   },
   "beyond-the-loop":{
     cover:"assets/loop.webp",
@@ -558,7 +610,19 @@ const cases={
       {n:"01",title:"When attention shapes experience",text:"Personalized feeds can make the mechanism of selection hard to see. Research and case studies explore how an immersive experience helps people notice the relationship between preference, exposure and information diversity.",imgs:[18,19,20]},
       {n:"02",title:"Making an algorithm spatial",text:"A commercial street, library, maze and balance space translate abstract ideas into places to explore. Gaze and choice form part of a feedback loop; exploration beyond familiar preferences introduces opportunities to experience change.",imgs:[21,22]},
       {n:"03",title:"Experiencing the loop",text:"The final scenes turn recommendation logic into a visible environment. The work asks how interaction can invite reflection on the systems shaping everyday information, and how agency can be made perceptible within that experience.",imgs:[23,24]}
-    ]
+    ],
+    zh:{
+      tags:"VR · 算法 · 严肃游戏",
+      teaser:"走进一次推荐背后的逻辑。",
+      role:"交互设计师 & VR 开发",
+      methods:"用户研究 · 空间叙事 · VR 交互 · 用户测试",
+      overview:"一款把个性化推荐与信息茧房变成空间体验的 VR 严肃游戏。玩家会发现，自己的注意力如何塑造了他们所遇见的世界。",
+      sections:[
+        {title:"当注意力塑造体验",text:"个性化信息流让筛选机制变得难以察觉。研究与案例考察沉浸式体验如何帮助人们注意到偏好、接触与信息多样性之间的关系。"},
+        {title:"让算法变成空间",text:"商业街、图书馆、迷宫与平衡空间，把抽象概念转译为可探索的场所。注视与选择构成反馈回路的一部分；走出熟悉偏好的探索，带来了体验改变的机会。"},
+        {title:"亲历循环",text:"最后的场景把推荐逻辑变成可见的环境。作品追问：交互如何邀请人们反思那些塑造日常信息的系统，以及如何在体验之中让“主动权”变得可被感知。"}
+      ]
+    }
   },
   "dietary-traces":{
     cover:"assets/dietary-cover.jpg",
@@ -574,42 +638,69 @@ const cases={
       {n:"02",title:"Turning information into interaction",text:"Food cards and a quantity dial make input physical. Users explore changes across brain, cardiovascular, musculoskeletal and liver-related views; selecting, adjusting, observing and reflecting form one interaction loop.",imgs:[27,28]},
       {n:"03",title:"Building the installation",text:"The prototype combines an NFC card interface, a physical control panel and a screen. Interface states, organ views and a printed receipt give different forms to the same underlying educational narrative.",imgs:[29,30]},
       {n:"04",title:"An experience to take away",text:"Model making, hardware coding and on-site testing inform the final installation. The project uses an illustrative model to support learning about long-term habits, with the receipt inviting visitors to reflect after the interaction.",imgs:[31,32]}
-    ]
+    ],
+    zh:{
+      tags:"装置 · 数据 · 交互",
+      teaser:"让日常选择中看不见的影响变得可感。",
+      role:"交互设计师 & 原型开发",
+      methods:"数据转译 · 实体交互 · 实体原型 · 现场测试",
+      overview:"一件探讨饮食与衰老的交互装置：通过实体卡片、可调节的输入与各身体系统的视觉变化展开，最后打印的小票为这段体验留下一个可触摸的结尾。",
+      videoCap:"现场 · Dietary Traces 装置",
+      sections:[
+        {title:"遥远的后果",text:"日常饮食习惯的影响随时间缓慢展开，在当下几乎无法被感知。研究思考如何让健康信息成为一种更易接近、更具身的学习体验。"},
+        {title:"把信息变成交互",text:"食物卡片与份量旋钮让输入变得实体化。用户在脑、心血管、骨骼肌肉与肝脏相关视图中探索变化；选择、调节、观察与反思，构成同一个交互回路。"},
+        {title:"搭建装置",text:"原型结合了 NFC 卡片接口、实体控制面板与一块屏幕。界面状态、器官视图与打印小票，以不同形式呈现同一条底层的教育叙事。"},
+        {title:"可以带走的体验",text:"模型制作、硬件编程与现场测试共同促成最终的装置。项目用一个示意性模型支持人们对长期习惯的理解，而小票则邀请观众在交互结束后继续思考。"}
+      ]
+    }
   }
+};
+
+/* ---------- Language state ---------- */
+let lang='en';
+const pick=(en,zh)=>lang==='zh'?zh:en;
+const TITLES={
+  en:"Ruoyi (Iris) Zhao — Design & Human-Centered AI",
+  zh:"Ruoyi (Iris) Zhao — 设计 & 以人为本的 AI"
 };
 
 const caseView=document.getElementById('case-view');
 const page=n=>`assets/pages/page-${String(n).padStart(2,'0')}.webp`;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-function renderCase(slug){
+function renderCase(slug,keepScroll){
   const c=cases[slug];
   if(!c){location.hash='#work';return;}
-  const secs=c.sections.map(s=>{
-    const imgs=s.imgs.map((n)=>`<img src="${page(n)}" alt="${esc(c.title)} — material ${n}" loading="lazy" class="${s.imgs.length===1?'wide':''}">`).join('');
-    return `<div class="case-sec"><div class="case-sec-num">${s.n}</div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p><div class="case-gallery">${imgs}</div></div>`;
+  const z=(lang==='zh'&&c.zh)?c.zh:{};
+  const pickf=k=>z[k]||c[k];
+  const secs=c.sections.map((s,i)=>{
+    const zs=(z.sections&&z.sections[i])||{};
+    const st=zs.title||s.title, sx=zs.text||s.text;
+    const imgs=s.imgs.map((n)=>`<img src="${page(n)}" alt="${esc(c.title)} — ${pick('material','资料')} ${n}" loading="lazy" class="${s.imgs.length===1?'wide':''}">`).join('');
+    return `<div class="case-sec"><div class="case-sec-num">${s.n}</div><h3>${esc(st)}</h3><p>${esc(sx)}</p><div class="case-gallery">${imgs}</div></div>`;
   }).join('');
+  const vCap=z.videoCap||c.videoCap;
   caseView.innerHTML=`
     <div class="wrap">
-      <a class="case-back" href="#work">← All projects</a>
+      <a class="case-back" href="#work">← ${pick('All projects','全部项目')}</a>
       <div class="case-head">
-        <div><span class="case-tags">${esc(c.tags)}</span><span class="case-date">${esc(c.date)}</span></div>
+        <div><span class="case-tags">${esc(pickf('tags'))}</span><span class="case-date">${esc(c.date)}</span></div>
         <h1 class="case-title serif">${esc(c.title)}</h1>
-        <div class="case-teaser">${esc(c.teaser)}</div>
+        <div class="case-teaser">${esc(pickf('teaser'))}</div>
       </div>
       <div class="case-meta">
-        <div><b>Role</b><span>${esc(c.role)}</span></div>
-        <div><b>Methods</b><span>${esc(c.methods)}</span></div>
-        <div><b>Tools</b><span>${esc(c.tools)}</span></div>
+        <div><b>${pick('Role','角色')}</b><span>${esc(pickf('role'))}</span></div>
+        <div><b>${pick('Methods','方法')}</b><span>${esc(pickf('methods'))}</span></div>
+        <div><b>${pick('Tools','工具')}</b><span>${esc(pickf('tools'))}</span></div>
       </div>
-      <p class="case-overview">${esc(c.overview)}</p>
+      <p class="case-overview">${esc(pickf('overview'))}</p>
       <div class="case-hero"><img src="${c.cover}" alt="${esc(c.title)}" loading="lazy"></div>
-      ${c.video?`<div class="case-video"><video controls playsinline preload="metadata" src="${c.video}"></video></div><div class="case-video-cap">${esc(c.videoCap)}</div>`:''}
+      ${c.video?`<div class="case-video"><video controls playsinline preload="metadata" src="${c.video}"></video></div><div class="case-video-cap">${esc(vCap)}</div>`:''}
       ${secs}
     </div>`;
   caseView.hidden=false;
   document.body.classList.add('in-case');
-  window.scrollTo(0,0);
+  if(!keepScroll) window.scrollTo(0,0);
 }
 function showHome(){
   caseView.hidden=true; caseView.innerHTML='';
@@ -619,6 +710,35 @@ function route(){
   const m=location.hash.match(/^#case\/([\w-]+)/);
   m?renderCase(m[1]):showHome();
 }
+
+/* ---------- Bilingual switch ---------- */
+function applyLang(next,opts){
+  const o=opts||{};
+  lang=(next==='zh')?'zh':'en';
+  document.documentElement.lang=(lang==='zh')?'zh-CN':'en';
+  document.title=TITLES[lang];
+  document.querySelectorAll('[data-zh]').forEach(el=>{
+    if(!el.hasAttribute('data-en-html')) el.setAttribute('data-en-html',el.innerHTML);
+    el.innerHTML=(lang==='zh')?el.getAttribute('data-zh'):el.getAttribute('data-en-html');
+  });
+  document.querySelectorAll('[data-zh-aria]').forEach(el=>{
+    if(!el.hasAttribute('data-en-aria')) el.setAttribute('data-en-aria',el.getAttribute('aria-label')||'');
+    el.setAttribute('aria-label',(lang==='zh')?el.getAttribute('data-zh-aria'):el.getAttribute('data-en-aria'));
+  });
+  document.querySelectorAll('.lang [data-setlang]').forEach(b=>{
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-setlang')===lang));
+  });
+  const m=location.hash.match(/^#case\/([\w-]+)/);
+  if(m && cases[m[1]] && !caseView.hidden) renderCase(m[1],true);
+  if(o.persist!==false){try{localStorage.setItem('iris-lang',lang)}catch(e){}}
+}
+document.querySelectorAll('.lang [data-setlang]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const next=b.getAttribute('data-setlang');
+    if(next!==lang) applyLang(next);
+  });
+});
+
 window.addEventListener('hashchange',route);
 route();
 
@@ -627,6 +747,13 @@ const io=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})
 },{threshold:.12});
 els.forEach(e=>io.observe(e));
+
+let saved='en';
+try{
+  const q=new URLSearchParams(location.search).get('lang');
+  saved=(q==='zh'||q==='en')?q:(localStorage.getItem('iris-lang')||'en');
+}catch(e){}
+applyLang(saved,{persist:false});
 </script>
 </body>
 </html>
