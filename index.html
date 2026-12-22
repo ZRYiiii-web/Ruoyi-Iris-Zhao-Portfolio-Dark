@@ -151,13 +151,38 @@ body.in-case > *:not(#case-view){display:none}
 .other-body{padding:30px 30px 26px}
 .other-lead{font-size:14.5px;color:#cfcec8;margin-top:10px;max-width:56ch}
 .minis{margin-top:22px;display:flex;flex-direction:column}
-.mini{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.mini{display:grid;grid-template-columns:84px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit;transition:opacity .25s}
+.mini:hover h3{color:var(--green)}
+.mini:hover img{opacity:.88}
+.other-media{display:block}
+.other-more{display:inline-block;margin-top:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);text-decoration:none;border-bottom:1px solid rgba(227,255,82,.4);padding-bottom:3px}
 .mini:first-of-type{border-top:none}
 .mini img{width:84px;height:64px;object-fit:cover;border-radius:10px;background:var(--soft)}
 .mini h3{font-family:Georgia,serif;font-size:17px;font-weight:600}
 .mini .m-tags{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:2px 0 6px}
 .mini p{font-size:13.5px;color:#c6c5bf}
 .mini .m-date{font-size:12px;color:var(--muted);margin-left:8px}
+
+/* ---------- Other works detail ---------- */
+.ow-toc{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 4px}
+.ow-toc button{font:inherit;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.25s}
+.ow-toc button:hover{color:var(--ink);border-color:var(--green)}
+.ow-sec{margin-top:56px;padding-top:40px;border-top:1px solid var(--line);scroll-margin-top:90px}
+.ow-sec-head{display:flex;justify-content:space-between;gap:18px;align-items:baseline;flex-wrap:wrap}
+.ow-when{font-size:12px;color:var(--muted)}
+.ow-sec h2{font-family:Georgia,serif;font-size:clamp(26px,3vw,34px);font-weight:600;margin-top:12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.ow-tag{font-family:"Inter","Manrope",sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--green);border:1px solid rgba(227,255,82,.4);border-radius:999px;padding:3px 10px}
+.ow-sub{font-family:Georgia,serif;font-style:italic;font-size:17px;color:var(--muted);margin-top:6px}
+.ow-desc{max-width:70ch;font-size:15.5px;color:#cfcec8;margin-top:16px}
+.ow-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0 8px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ow-facts b{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ow-facts span{font-size:13px;color:#deded8}
+.ow-gallery{display:flex;flex-direction:column;gap:24px;margin-top:26px}
+.ow-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ow-gallery figure{margin:0}
+.ow-gallery img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:var(--soft)}
+.ow-gallery figcaption{font-size:12.5px;color:var(--muted);margin-top:9px;line-height:1.5}
+@media(max-width:760px){.ow-pair{grid-template-columns:1fr}.ow-facts{grid-template-columns:1fr}}
 
 /* ---------- About ---------- */
 .about{display:grid;grid-template-columns:.85fr 1.15fr;gap:52px;align-items:start}
@@ -211,7 +236,7 @@ html[lang="zh-CN"] .serif,html[lang="zh-CN"] .hero h1,html[lang="zh-CN"] .r-titl
 html[lang="zh-CN"] .hero h1{max-width:15em;line-height:1.26;letter-spacing:.01em}
 html[lang="zh-CN"] .hero .tagline,html[lang="zh-CN"] .about .tagline{font-family:"Noto Serif SC","Songti SC","SimSun",Georgia,serif;font-size:16px;letter-spacing:.14em}
 html[lang="zh-CN"] .c-title,html[lang="zh-CN"] .r-title,html[lang="zh-CN"] .case-title,html[lang="zh-CN"] .case-teaser,html[lang="zh-CN"] .c-teaser,html[lang="zh-CN"] .quote,html[lang="zh-CN"] .mini h3,html[lang="zh-CN"] .tl h3,html[lang="zh-CN"] .case-sec h3{letter-spacing:.01em}
-html[lang="zh-CN"] .case-teaser,html[lang="zh-CN"] .c-teaser,html[lang="zh-CN"] .quote{font-style:normal}
+html[lang="zh-CN"] .case-teaser,html[lang="zh-CN"] .c-teaser,html[lang="zh-CN"] .quote,html[lang="zh-CN"] .ow-sub{font-style:normal}
 html[lang="zh-CN"] .eyebrow,html[lang="zh-CN"] .sec-num,html[lang="zh-CN"] .r-kicker,html[lang="zh-CN"] .case-tags,html[lang="zh-CN"] .c-tags{letter-spacing:.16em}
 html[lang="zh-CN"] .sec-note{font-size:13px;letter-spacing:.02em;max-width:42ch}
 html[lang="zh-CN"] .lang button{letter-spacing:.04em}
@@ -384,38 +409,39 @@ html[lang="zh-CN"] .lang button{letter-spacing:.04em}
   </div>
 
   <!-- ===== Other works ===== -->
-  <div class="other reveal">
+  <div class="other reveal" id="other">
     <div class="other-grid">
-      <div class="other-media"><img src="assets/otherwork/otherwork-cover.jpg" alt="Other works — three shorter studies" loading="lazy"></div>
+      <a class="other-media" href="#other" aria-label="View Other Works details" data-zh-aria="查看其他作品详情"><img src="assets/otherwork/otherwork-cover.jpg" alt="Other works — three shorter studies" loading="lazy"></a>
       <div class="other-body">
         <div class="sec-num" data-zh="05 — 其他作品 · 三个更短的研究">05 — Other Works · Three shorter studies</div>
         <p class="other-lead" data-zh="一个学习产品、一部三分钟的 AIGC 微短剧、一个 AI SaaS 平台——三个较短的参与项目，以精选视觉呈现，而非完整案例。它们共享同一个问题：一个产品如何向正在使用它的人解释自己。">A learning product, a three-minute AIGC micro-drama and an AI SaaS platform — three shorter engagements shown as selected visuals rather than full case studies. What they share is one question: how a product explains itself to the person using it.</p>
         <div class="minis">
-          <div class="mini">
+          <a class="mini" href="#other/mentra" aria-label="View Mentra details">
             <img src="assets/otherwork/mentra-ui.webp" alt="Mentra learning product" loading="lazy">
             <div>
               <h3>Mentra <span class="m-date">2025.08 – 10</span></h3>
               <div class="m-tags" data-zh="产品策略 · UX 设计">Product Strategy · UX Design</div>
               <p data-zh="一个 AI 辅助英语学习平台，为提升参与度与学习连续性而重构。负责竞品分析、优化产品结构，并统筹高保真 UX 原型。">An AI-assisted English-learning platform redesigned for engagement and study continuity. Led competitive analysis, refined product structure, and coordinated high-fidelity UX prototypes.</p>
             </div>
-          </div>
-          <div class="mini">
+          </a>
+          <a class="mini" href="#other/stitching" aria-label="View Stitching the Future details">
             <img src="assets/otherwork/stitch-street.jpg" alt="Stitching the Future AIGC micro-drama" loading="lazy">
             <div>
               <h3 data-zh="绣忆未来 · Stitching the Future <span class='m-date'>2026</span>">Stitching the Future <span class="m-date">2026</span></h3>
               <div class="m-tags" data-zh="AIGC 微短剧">AIGC Micro-Drama</div>
               <p data-zh="一部关于手艺、归来与故乡的三分钟短片。反复打磨提示词，建立角色设定图，让人物身份在镜头之间保持一致，从第一帧到最终成片维持同一种视觉风格。工具：Midjourney · Stable Diffusion · Lovart。">A three-minute film about craft, return and home. Refined prompts and built character sheets so identity held shot to shot, keeping one visual style from first frame to final cut. Tools: Midjourney · Stable Diffusion · Lovart.</p>
             </div>
-          </div>
-          <div class="mini">
+          </a>
+          <a class="mini" href="#other/finco" aria-label="View Finco details">
             <img src="assets/otherwork/finco-hero.jpg" alt="Finco AI SaaS platform" loading="lazy">
             <div>
               <h3>Finco <span class="m-date">2026.07 – 10</span></h3>
               <div class="m-tags" data-zh="产品设计 · 商业化">Product Design · Commercialization</div>
               <p data-zh="面向智能对话、知识管理与可复用技能（Skills）的 AI SaaS 平台。北京银行金融科技产品实习生：参与定义订阅套餐、用量权益、退款逻辑与增长激励，并推动商业化模块上线。">AI SaaS platform for intelligent conversations, knowledge management and reusable skills. Product intern at Bank of Beijing Fintech: helped define subscription plans, usage entitlements, refund logic and growth incentives, and carried commercial modules to launch.</p>
             </div>
-          </div>
+          </a>
         </div>
+        <a class="other-more" href="#other" data-zh="查看三个项目详情 →">View all three projects →</a>
       </div>
     </div>
   </div>
@@ -657,6 +683,130 @@ const cases={
 };
 
 /* ---------- Language state ---------- */
+/* ---------- Other works detail data ---------- */
+const otherWorks=[
+  {
+    id:"mentra",
+    kick:"01 / Product Strategy · UX Design", kickZh:"01 / 产品策略 · 交互设计",
+    date:"2025.08–10",
+    title:"Mentra", titleZh:"Mentra",
+    sub:"AI-assisted English learning", subZh:"AI 辅助英语学习平台",
+    desc:"An AI-assisted English-learning platform redesigned to strengthen learner engagement and study continuity. I led competitive analysis, refined product structure, and coordinated high-fidelity UX prototypes.",
+    descZh:"一次 AI 辅助英语学习平台的重设计，目标是提升学习者的持续参与与学习连续性。我主导竞品分析、重构产品结构，并统筹高保真交互原型的产出。",
+    facts:[
+      ["Scope","Competitive analysis · Product structure","范围","竞品分析 · 产品结构"],
+      ["Output","High-fidelity UX prototypes","产出","高保真交互原型"],
+      ["Problem","Engagement and study continuity","问题","学习参与与连续性"]
+    ],
+    media:[
+      {type:"pair",items:[
+        {img:"assets/otherwork/mentra-journey-en.webp",imgZh:"assets/otherwork/mentra-journey-zh.webp",cap:"Customer journey — five phases, two touch points each",capZh:"用户旅程——五个阶段，每阶段两个触点"},
+        {img:"assets/otherwork/mentra-arch.webp",cap:"Information architecture — four areas, two user paths",capZh:"信息架构——四个一级入口，两条用户路径"}
+      ]},
+      {type:"single",img:"assets/otherwork/mentra-ui.webp",cap:"Interface — type scale, icon set, final screens",capZh:"界面产出——字阶、图标集与最终界面"},
+      {type:"single",img:"assets/otherwork/mentra-system.webp",cap:"Design system — one primary green, four supporting tones",capZh:"设计系统——一个主绿与四个辅助色"}
+    ]
+  },
+  {
+    id:"stitching",
+    kick:"02 / AIGC Micro-Drama", kickZh:"02 / AIGC 微短剧",
+    date:"2026",
+    title:"Stitching the Future", titleZh:"绣忆未来",
+    sub:"A three-minute micro-drama about craft, return and home", subZh:"一部关于手艺、归来与家的 3 分钟微短剧",
+    desc:"A three-minute AIGC micro-drama: a woman studies technology abroad, then returns home to revive her family’s embroidery craft. I refined the prompts, built character sheets so her identity held from shot to shot, and kept one visual style from the first frame to the final cut.",
+    descZh:"一部 3 分钟的 AIGC 微短剧：女孩在外求学技术，回到家乡重振家族的刺绣手艺。我打磨提示词、搭建角色设定表让形象在各镜头间保持一致，并把同一套视觉风格从分镜贯彻到成片。",
+    facts:[
+      ["Tools","Midjourney · Stable Diffusion · Lovart","工具","Midjourney · Stable Diffusion · Lovart"],
+      ["Output","3-minute AIGC micro-drama","产出","3 分钟 AIGC 微短剧"],
+      ["Focus","Identity and style consistency","重点","形象与风格一致性"]
+    ],
+    media:[
+      {type:"pair",items:[
+        {img:"assets/otherwork/stitch-1a.jpg",cap:"Character sheets",capZh:"角色卡设定"},
+        {img:"assets/otherwork/stitch-street.jpg",cap:"Establishing shot — the street, empty",capZh:"街景空镜"}
+      ]},
+      {type:"pair",items:[
+        {img:"assets/otherwork/stitch-2a.jpg",cap:"Colour and light study",capZh:"色彩与光线试验"},
+        {img:"assets/otherwork/stitch-2b.jpg",cap:"Embroidery detail — the craft at the centre",capZh:"刺绣细节——故事的核心"}
+      ]},
+      {type:"pair",items:[
+        {img:"assets/otherwork/stitch-3a.jpg",cap:"Material and thread in motion",capZh:"线与布的动态"},
+        {img:"assets/otherwork/stitch-3b.jpg",cap:"Character close-up",capZh:"角色特写"}
+      ]}
+    ]
+  },
+  {
+    id:"finco",
+    kick:"03 / Product Design · Commercialization", kickZh:"03 / 产品设计 · 商业化",
+    date:"2026.07–10",
+    title:"Finco", titleZh:"Finco",
+    tag:"Internship", tagZh:"实习项目",
+    sub:"AI SaaS platform", subZh:"AI SaaS 平台",
+    desc:"An AI SaaS platform for intelligent conversations, knowledge management and reusable skills. Interning with the product team at Bank of Beijing Fintech, I helped define subscription plans, usage entitlements, refund logic and growth incentives, and carried the commercial modules through to launch.",
+    descZh:"一个支持智能对话、知识管理与可复用技能的 AI SaaS 平台。在北银金融科技产品团队实习期间，我参与订阅方案、用量权益、退款规则与增长激励的设计，并推动这批商业化模块上线。",
+    facts:[
+      ["Scope","Subscription plans · Entitlements · Refund logic","范围","订阅方案 · 用量权益 · 退款规则"],
+      ["Output","Commercial modules launched","产出","商业化模块上线"],
+      ["Context","Product internship, Bank of Beijing Fintech","背景","北银金融科技 · 产品实习"]
+    ],
+    media:[
+      {type:"single",img:"assets/otherwork/finco-hero.jpg",cap:"Landing and workspace — the product in use",capZh:"官网与工作台——产品实际使用场景"},
+      {type:"pair",items:[
+        {img:"assets/otherwork/finco-benefits.jpg",cap:"Benefits centre — plan, resources, FAQ",capZh:"权益中心——套餐、资源与常见问题"},
+        {img:"assets/otherwork/finco-growth.jpg",cap:"Growth plan — tasks, rewards, history",capZh:"成长计划——任务、奖励与领取记录"}
+      ]}
+    ]
+  }
+];
+
+function renderOther(focus,keepScroll){
+  const z=lang==='zh';
+  const fig=it=>{
+    const src=(z&&it.imgZh)?it.imgZh:it.img;
+    const cap=z?it.capZh:it.cap;
+    return `<figure><img src="${src}" alt="${esc(cap)}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`;
+  };
+  const secs=otherWorks.map(w=>{
+    const facts=w.facts.map(f=>`<div><b>${esc(z?f[2]:f[0])}</b><span>${esc(z?f[3]:f[1])}</span></div>`).join('');
+    const media=w.media.map(m=>m.type==='pair'?`<div class="ow-pair">${m.items.map(fig).join('')}</div>`:fig(m)).join('');
+    return `<section class="ow-sec" id="ow-${w.id}">
+      <div class="ow-sec-head"><span class="case-tags">${esc(z?w.kickZh:w.kick)}</span><span class="ow-when">${esc(w.date)}</span></div>
+      <h2>${esc(z&&w.titleZh?w.titleZh:w.title)}${w.tag?` <span class="ow-tag">${esc(z&&w.tagZh?w.tagZh:w.tag)}</span>`:''}</h2>
+      <div class="ow-sub">${esc(z?w.subZh:w.sub)}</div>
+      <p class="ow-desc">${esc(z?w.descZh:w.desc)}</p>
+      <div class="ow-facts">${facts}</div>
+      <div class="ow-gallery">${media}</div>
+    </section>`;
+  }).join('');
+  const toc=otherWorks.map((w,i)=>`<button type="button" data-target="ow-${w.id}">0${i+1} ${esc(z&&w.titleZh?w.titleZh:w.title)}</button>`).join('');
+  caseView.innerHTML=`
+    <div class="wrap">
+      <a class="case-back" href="#other">← ${pick('Other Works','其他作品')}</a>
+      <div class="case-head">
+        <div><span class="case-tags">${pick('05 / Three Shorter Studies','05 / 三段更短的探索')}</span><span class="case-date">2025 – 2026</span></div>
+        <h1 class="case-title serif">${pick('Other Works','其他作品')}</h1>
+        <div class="case-teaser">${pick('Studies outside the four main cases.','四个主案例之外的作品。')}</div>
+      </div>
+      <p class="case-overview">${pick('A learning product, a three-minute AIGC micro-drama and an AI SaaS platform — three shorter engagements, each shown as a set of selected visuals rather than a full case study. What they share is the same question: how a product explains itself to the person using it.','一个学习产品、一部 3 分钟 AIGC 微短剧、一个 AI SaaS 平台——三段更短的实践，以视觉节选而非完整案例的形式呈现。它们共有一个问题：产品如何向使用它的人解释自己。')}</p>
+      <div class="case-meta">
+        <div><b>${pick('Includes','包含')}</b><span>Mentra · Stitching the Future · Finco</span></div>
+        <div><b>${pick('Type','类型')}</b><span>${pick('Product strategy · AIGC film · Product design','产品策略 · AIGC 微短剧 · 产品设计')}</span></div>
+        <div><b>${pick('Tools','工具')}</b><span>Figma · Midjourney · Stable Diffusion · Lovart</span></div>
+      </div>
+      <div class="ow-toc">${toc}</div>
+      ${secs}
+    </div>`;
+  caseView.hidden=false;
+  document.body.classList.add('in-case');
+  caseView.querySelectorAll('.ow-toc button').forEach(b=>{
+    b.addEventListener('click',()=>{const t=document.getElementById(b.getAttribute('data-target'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});
+  });
+  if(focus && !keepScroll){
+    const t=document.getElementById('ow-'+focus);
+    if(t) setTimeout(()=>t.scrollIntoView({block:'start'}),30); else window.scrollTo(0,0);
+  } else if(!keepScroll){ window.scrollTo(0,0); }
+}
+
 let lang='en';
 const pick=(en,zh)=>lang==='zh'?zh:en;
 const TITLES={
@@ -708,7 +858,10 @@ function showHome(){
 }
 function route(){
   const m=location.hash.match(/^#case\/([\w-]+)/);
-  m?renderCase(m[1]):showHome();
+  if(m){renderCase(m[1]);return;}
+  const o=location.hash.match(/^#other\/([\w-]+)/);
+  if(o){otherWorks.some(w=>w.id===o[1])?renderOther(o[1]):showHome();return;}
+  showHome();
 }
 
 /* ---------- Bilingual switch ---------- */
@@ -730,6 +883,8 @@ function applyLang(next,opts){
   });
   const m=location.hash.match(/^#case\/([\w-]+)/);
   if(m && cases[m[1]] && !caseView.hidden) renderCase(m[1],true);
+  const om=location.hash.match(/^#other\/([\w-]+)/);
+  if(om && otherWorks.some(w=>w.id===om[1]) && !caseView.hidden) renderOther(om[1],true);
   if(o.persist!==false){try{localStorage.setItem('iris-lang',lang)}catch(e){}}
 }
 document.querySelectorAll('.lang [data-setlang]').forEach(b=>{
